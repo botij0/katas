@@ -1,0 +1,30 @@
+from collections import Counter
+
+
+def main():
+    file_content = read_file("input.txt")
+    print(get_most_common_id(file_content))
+
+
+def read_file(filename: str) -> str:
+    with open(filename, "r") as f:
+        return f.read()
+
+
+def get_most_common_id(file_content: str) -> int:
+    d = Counter(file_content.split("\n"))
+    aux = []
+
+    for k, v in d.items():
+        aux.append((v, k))
+    aux.sort(reverse=True)
+
+    result = 1
+    for _, v in aux[0:3]:
+        result *= int(v)
+
+    return result
+
+
+if __name__ == "__main__":
+    main()
