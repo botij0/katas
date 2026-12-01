@@ -17,7 +17,9 @@ def get_most_common_id(file_content: str) -> int:
 
     for k, v in d.items():
         aux.append((v, k))
-    aux.sort(reverse=True)
+
+    # aux.sort(reverse=True) # Part 1
+    aux.sort()
 
     result = 1
     for _, v in aux[0:3]:
