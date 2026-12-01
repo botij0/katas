@@ -3,7 +3,8 @@ from collections import Counter
 
 def main():
     file_content = read_file("input.txt")
-    print(get_most_common_id(file_content))
+    # print(get_most_common_id(file_content))
+    print(optimized(file_content))
 
 
 def read_file(filename: str) -> str:
@@ -23,6 +24,15 @@ def get_most_common_id(file_content: str) -> int:
 
     result = 1
     for _, v in aux[0:3]:
+        result *= int(v)
+
+    return result
+
+
+def optimized(file_content: str) -> int:
+    d = Counter(file_content.split("\n"))
+    result = 1
+    for v, _ in d.most_common(3):
         result *= int(v)
 
     return result
