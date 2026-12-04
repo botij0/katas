@@ -11,29 +11,33 @@ def read_file(filename: str) -> str:
 
 def get_squares(grid: list[str]) -> int:
     result = 0
-    print(grid)
 
     for i in range(len(grid)):
         for j in range(len(grid[0])):
             if grid[i][j] == ".":
                 continue
 
-            jj = j + 1
-            while jj < len(grid[0]):
-                if grid[i][jj] == "#":
-                    l = jj - j
-                    if check_square(grid, l, i, jj):
+            ii = i
+            while ii < len(grid):
+                jj = j + 1
+                while jj < len(grid[0]):
+                    if grid[ii][jj] == "#" and check_square(grid, i, j, ii, jj):
                         result += 1
-                jj += 1
+                    jj += 1
+
+                ii += 1
 
     return result
 
 
-def check_square(grid: list[str], l: int, i: int, jj: int):
-    if i + l >= len(grid):
+def check_square(grid: list[str], i: int, j: int, ii: int, jj: int):
+    lj = ii - i
+    li = jj - j
+
+    if ii + li >= len(grid) or j - lj < 0:
         return False
 
-    if grid[i + l][jj] == "." or grid[i + l][jj - l] == ".":
+    if grid[i + li][j - lj] == "." or grid[ii + li][jj - lj] == ".":
         return False
 
     return True
